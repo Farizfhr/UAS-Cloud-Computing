@@ -24,6 +24,6 @@ def test_add_todo(client):
 
 
 def test_health_endpoint(client):
-    response = client.get('/error')
+    response = client.get('/health')
     assert response.status_code == 200
     assert response.get_json()['status'] == 'ok'
