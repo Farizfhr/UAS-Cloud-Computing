@@ -1,0 +1,118 @@
+SOAL UJIAN AKHIR SEMESTER
+PROYEK AKHIR CLOUD COMPUTING
+Judul Proyek:
+Implementasi Aplikasi Multi-Container dengan Docker, Orkestrasi, dan CI/CD
+A. Bentuk dan Ketentuan Ujian
+UAS dilaksanakan dalam bentuk proyek akhir yang mengembangkan hasil praktikum integrasi Docker, Docker Compose, dan CI/CD. Proyek dikerjakan secara individu atau kelompok dengan jumlah maksimal 3 mahasiswa. Aplikasi dapat berupa proyek baru, pengembangan tugas sebelumnya, aplikasi web, REST API, dashboard, backend service, atau sistem informasi sederhana. Fokus penilaian bukan pada kompleksitas aplikasi, melainkan pada penerapan konsep Cloud Computing secara utuh dan dapat dibuktikan.
+• Dikerjakan pada komputer pribadi menggunakan Docker Desktop atau Docker Engine yang setara.
+• Menggunakan GitHub sebagai repository kode dan GitHub Actions sebagai pipeline CI/CD.
+• Tidak wajib menggunakan VPS, Kubernetes, atau layanan cloud berbayar.
+• Setiap anggota kelompok wajib memahami seluruh arsitektur dan proses implementasi.
+• Repository harus memiliki riwayat commit yang menunjukkan perkembangan pengerjaan.
+B. Capaian dan Skenario Proyek
+Mahasiswa membangun atau mengembangkan aplikasi yang dijalankan dalam arsitektur multi-container. Arsitektur minimal terdiri atas satu container aplikasi dan satu container database. Seluruh service dikelola melalui Docker Compose, menggunakan persistent volume, environment variable, health check, automated testing, dan pipeline GitHub Actions.
+Arsitektur minimal:
+Pengguna → Aplikasi Web / REST API → Database
+C. Komponen Wajib Proyek (CPMK-102: 70 Poin)
+1. Aplikasi dan fitur utama (10 poin)
+• Aplikasi minimal memiliki fungsi menampilkan data, menambahkan data, mengubah atau menghapus data, validasi input, dan koneksi database.
+• Bahasa pemrograman dan framework dibebaskan.
+2. Dockerfile dan Docker image (10 poin)
+• Dockerfile memuat base image, working directory, instalasi dependency, penyalinan source code, port aplikasi, dan perintah menjalankan aplikasi.
+• Image berhasil dibangun dan container dapat dijalankan tanpa error kritis.
+3. Docker Compose dan multi-container (15 poin)
+• Minimal dua service: aplikasi dan database.
+• Konfigurasi mencakup port, network, depends_on, restart policy, dan pengelolaan service secara deklaratif.
+4. Persistent volume dan environment variable (10 poin)
+• Data database tetap tersedia setelah container dihentikan dan dijalankan kembali.
+• Menggunakan file .env dan .env.example; file .env tidak boleh diunggah ke repository.
+5. Health check dan simulasi ketahanan layanan (5 poin)
+• Menyediakan endpoint atau mekanisme health check untuk aplikasi atau database.
+• Melakukan minimal satu simulasi: menghentikan container, menguji restart policy, menunjukkan perubahan status health check, atau rollback image.
+6. Automated testing (10 poin)
+• Minimal tiga pengujian otomatis yang relevan, misalnya pengujian fungsi, validasi, endpoint, koneksi database, atau health check.
+7. Pipeline CI/CD dengan GitHub Actions (10 poin)
+• Pipeline minimal menjalankan checkout source code, instalasi dependency, automated testing, dan Docker build.
+• Mahasiswa wajib membuktikan satu pipeline gagal dan satu pipeline berhasil setelah perbaikan.
+D. Analisis dan Pemahaman Cloud Computing (CPMK-041: 30 Poin)
+Pada laporan dan presentasi, mahasiswa wajib menjelaskan secara sistematis:
+1. Hubungan antara aplikasi, Docker image, container, Docker Compose, network, volume, dan CI/CD.
+2. Alasan arsitektur multi-container lebih mudah dikelola dibandingkan menjalankan semua komponen secara langsung pada satu lingkungan.
+3. Fungsi persistent volume serta risiko kehilangan data jika volume tidak digunakan.
+4. Peran automated testing sebagai quality gate sebelum Docker image dinyatakan layak dibangun.
+5. Dampak kegagalan salah satu service dan strategi pemulihan yang diterapkan.
+6. Rancangan pengembangan apabila aplikasi dipindahkan dari komputer lokal menuju layanan cloud.
+E. Nilai Tambahan
+Nilai maksimal tetap 100. Implementasi fitur berikut dapat memperkuat penilaian kualitas dan digunakan sebagai pembeda apabila komponen wajib telah terpenuhi:
+• Menggunakan tiga service atau lebih, seperti Redis, Nginx, Adminer, atau phpMyAdmin.
+• Mempublikasikan image ke Docker Hub atau GitHub Container Registry.
+• Menggunakan GitHub Secrets secara tepat dan memberikan tag image berdasarkan versi atau commit SHA.
+• Menerapkan reverse proxy, load balancing sederhana, dua replika aplikasi, backup database, logging, atau deployment ke VPS/cloud.
+F. Luaran yang Dikumpulkan
+1. Link repository GitHub yang dapat diakses dosen.
+2. Link workflow GitHub Actions yang gagal dan workflow yang berhasil.
+3. Laporan UAS dalam format PDF, 10–15 halaman.
+4. Video demonstrasi berdurasi 7–10 menit.
+5. Diagram arsitektur aplikasi dan container.
+6. File presentasi maksimal 8 slide.
+7. Link Docker Hub/Container Registry dan aplikasi online bersifat opsional atau nilai tambah.
+G. Struktur Laporan
+1. Bab 1 Pendahuluan: latar belakang, permasalahan, tujuan, dan manfaat penerapan cloud computing.
+2. Bab 2 Analisis dan Arsitektur: deskripsi aplikasi, pengguna, teknologi, diagram arsitektur, dan fungsi setiap container.
+3. Bab 3 Implementasi Aplikasi: fitur utama, struktur folder, database, dan konfigurasi environment.
+4. Bab 4 Implementasi Container: Dockerfile, image, Docker Compose, network, volume, dan health check.
+5. Bab 5 Implementasi CI/CD: automated testing, workflow GitHub Actions, pipeline gagal, pipeline berhasil, dan registry jika digunakan.
+6. Bab 6 Pengujian: pengujian fungsi, container, persistent volume, simulasi kegagalan, hasil, dan analisis.
+7. Bab 7 Kesimpulan: hasil proyek, kendala, solusi, dan rencana pengembangan.
+H. Ketentuan Video Demonstrasi
+Video wajib menampilkan:
+1. Identitas mahasiswa atau seluruh anggota kelompok.
+2. Struktur repository dan penjelasan arsitektur.
+3. Hasil docker --version, docker compose version, docker compose up -d, dan docker compose ps.
+4. Aplikasi dan database berjalan serta dapat digunakan.
+5. Bukti data tetap tersedia setelah docker compose down dan docker compose up -d.
+6. Automated testing dijalankan secara lokal.
+7. Pipeline GitHub Actions gagal, log kesalahan, perbaikan, dan pipeline berhasil.
+8. Health check dan satu simulasi ketahanan layanan.
+9. Penjelasan hubungan Docker, orkestrasi, dan CI/CD.
+I. Bukti Wajib
+1. Docker dan Docker Compose tersedia.
+2. Docker image berhasil dibuat.
+3. Minimal dua container berjalan.
+4. Aplikasi dapat diakses dan terhubung ke database.
+5. Docker Compose dapat mengelola seluruh service.
+6. Persistent volume berhasil mempertahankan data.
+7. .env.example tersedia dan credential tidak ditulis langsung di repository.
+8. Minimal tiga automated test berjalan.
+9. Pipeline gagal dan pipeline berhasil dapat diverifikasi.
+10. Health check dan simulasi gangguan layanan dapat ditunjukkan.
+J. Rubrik Penilaian
+Komponen	Indikator	Bobot
+Fungsi aplikasi dan database	Aplikasi berfungsi, validasi dan operasi data berjalan.	10%
+Desain dan analisis arsitektur	Arsitektur logis serta hubungan komponen dijelaskan dengan tepat.	10%
+Dockerfile dan image	Dockerfile benar dan image berhasil dibangun.	10%
+Docker Compose dan multi-container	Minimal dua service terintegrasi dan dapat dikelola.	15%
+Network, volume, dan environment	Konfigurasi benar, data persisten, credential aman.	10%
+Automated testing	Minimal tiga test relevan dan dapat dijalankan.	10%
+Pipeline CI/CD	Test dan build otomatis; tersedia bukti gagal dan berhasil.	15%
+Health check dan simulasi kegagalan	Status layanan dan proses pemulihan dapat dibuktikan.	5%
+Laporan, README, dan repository	Dokumentasi lengkap, runtut, serta riwayat commit tersedia.	5%
+Presentasi, video, dan pemahaman individu	Demo lancar dan mampu menjawab pertanyaan/verifikasi langsung.	10%
+TOTAL		100%
+
+K. Format Pengumpulan
+Nama/NIM/Kelas:
+Nama aplikasi:
+Link repository GitHub:
+Link pipeline gagal:
+Link pipeline berhasil:
+Link video demonstrasi:
+Link image registry (opsional):
+Link aplikasi online (opsional):
+Nama file laporan: NIM_Nama_UAS_CloudComputing.pdf
+L. Catatan Penting
+• Mahasiswa tidak perlu membuat aplikasi yang kompleks. Penilaian utama adalah penerapan dan pemahaman Cloud Computing.
+• Dilarang menyimpan password, token, private key, atau credential lain secara langsung di repository.
+• Kegagalan pipeline harus dibuat secara terkontrol, dianalisis, lalu diperbaiki.
+• Dosen berhak meminta demonstrasi singkat, perubahan port, perubahan environment variable, penghentian container, pengujian data persisten, atau perubahan kecil lain untuk memverifikasi pemahaman.
+• Apabila bekerja dalam kelompok, nilai setiap anggota dapat berbeda berdasarkan penguasaan materi dan hasil verifikasi individu.
